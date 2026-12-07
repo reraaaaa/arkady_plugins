@@ -1,8 +1,10 @@
 provider: openai_api_compatible
 label:
-  en_US: OpenAI-API-compatible
+  en_US: LocalAI API
+  ru_RU: "LocalAI API"
 description:
   en_US: Model providers compatible with OpenAI's API standard, such as LM Studio.
+  ru_RU: "Модели на ваших серверах через OpenAI-совместимый API: vLLM, llama.cpp, LM Studio и другие."
   zh_Hans: 兼容 OpenAI API 的模型供应商，例如 LM Studio 。
 icon_small:
   en_US: icon.svg
@@ -18,32 +20,39 @@ model_credential_schema:
   model:
     label:
       en_US: Model Name
+      ru_RU: "Название модели (Model Name)"
       zh_Hans: 模型名称
     placeholder:
       en_US: Enter full model name
+      ru_RU: "Введите полное название модели"
       zh_Hans: 输入模型全称
   credential_form_schemas:
     - variable: display_name
       label:
         en_US: Model display name
+        ru_RU: "Отображаемое название (Display name)"
         zh_Hans: 模型显示名称
       type: text-input
       required: false
       placeholder:
         zh_Hans: 模型在界面的显示名称
         en_US: The display name of the model in the interface.
+        ru_RU: "Как модель будет называться в интерфейсе."
     - variable: api_key
       label:
         zh_Hans: API Key
         en_US: API Key
+        ru_RU: "Ключ API (API Key)"
       type: secret-input
       required: false
       placeholder:
         zh_Hans: 在此输入您的 API Key
         en_US: Enter your API Key
+        ru_RU: "Введите ключ API"
     - variable: language
       label:
         en_US: Language
+        ru_RU: "Язык (Language)"
         zh_Hans: 语言
       type: select
       default: zh
@@ -54,26 +63,32 @@ model_credential_schema:
       placeholder:
         zh_Hans: 模型支持的语言，例如 zh,en
         en_US: The language supported by the model, e.g. zh,en
+        ru_RU: "Язык, который поддерживает модель, например ru, en"
       options:
         - value: zh
           label:
             en_US: zh-Hans
+            ru_RU: "Китайский"
             zh_Hans: 中文
         - value: en
           label:
             en_US: en-US
+            ru_RU: "Английский"
             zh_Hans: 英文
         - value: ja
           label:
             en_US: ja-JP
+            ru_RU: "Японский"
             zh_Hans: 日语
         - value: ko
           label:
             en_US: ko-KR
+            ru_RU: "Корейский"
             zh_Hans: 韩语
     - variable: initial_prompt
       label:
         en_US: Initial Prompt
+        ru_RU: "Начальный промпт (Initial Prompt)"
         zh_Hans: 初始提示
       type: text-input
       required: false
@@ -83,24 +98,29 @@ model_credential_schema:
       placeholder:
         zh_Hans: 模型在对话开始时的初始提示
         en_US: The initial prompt for the model at the start of the conversation.
+        ru_RU: "Начальный промпт для модели в начале диалога."
     - variable: endpoint_url
       label:
         zh_Hans: API Base URL
         en_US: API Base URL
+        ru_RU: "Базовый URL API (API Base URL)"
       type: text-input
       required: true
       placeholder:
         zh_Hans: Base URL, e.g. https://api.openai.com/v1
         en_US: Base URL, e.g. https://api.openai.com/v1
+        ru_RU: "Базовый URL, например http://10.0.0.1:8000/v1"
     - variable: endpoint_model_name
       label:
         zh_Hans: API endpoint中的模型名称
         en_US: model name for API endpoint
+        ru_RU: "Имя модели на сервере (Endpoint model name)"
       type: text-input
       required: false
       placeholder:
         zh_Hans: endpoint model name, e.g. chatgpt4.0
         en_US: endpoint model name, e.g. chatgpt4.0
+        ru_RU: "Имя модели на сервере, например Qwen/Qwen3-32B"
     - variable: mode
       show_on:
         - variable: __model_type
@@ -108,25 +128,30 @@ model_credential_schema:
       label:
         zh_Hans: 对话类型
         en_US: Completion mode
+        ru_RU: "Режим (Completion mode)"
       type: select
       required: false
       default: chat
       placeholder:
         zh_Hans: 选择对话类型
         en_US: Select completion mode
+        ru_RU: "Выберите режим"
       options:
         - value: completion
           label:
             en_US: Completion
+            ru_RU: "Дополнение текста (Completion)"
             zh_Hans: 补全
         - value: chat
           label:
             en_US: Chat
+            ru_RU: "Чат (Chat)"
             zh_Hans: 对话
     - variable: context_size
       label:
         zh_Hans: 模型上下文长度
         en_US: Model context size
+        ru_RU: "Размер контекста (Context size)"
       required: true
       show_on:
         - variable: __model_type
@@ -136,10 +161,12 @@ model_credential_schema:
       placeholder:
         zh_Hans: 在此输入您的模型上下文长度
         en_US: Enter your Model context size
+        ru_RU: "Введите размер контекста модели"
     - variable: max_chunks
       label:
         zh_Hans: 模型每批的最大分块数
         en_US: Model max chunks per batch
+        ru_RU: "Макс. чанков в пакете (Max chunks per batch)"
       required: true
       show_on:
         - variable: __model_type
@@ -149,10 +176,12 @@ model_credential_schema:
       placeholder:
         zh_Hans: 在此输入您的模型每批次的最大分块数量
         en_US: Enter your Model maximum chunks per batch size
+        ru_RU: "Введите максимальное число чанков в одном пакете"
     - variable: context_size
       label:
         zh_Hans: 模型上下文长度
         en_US: Model context size
+        ru_RU: "Размер контекста (Context size)"
       required: true
       show_on:
         - variable: __model_type
@@ -162,10 +191,12 @@ model_credential_schema:
       placeholder:
         zh_Hans: 在此输入您的模型上下文长度
         en_US: Enter your Model context size
+        ru_RU: "Введите размер контекста модели"
     - variable: encoding_format
       label:
         zh_Hans: Embedding encoding format
         en_US: Embedding encoding format
+        ru_RU: "Формат кодирования эмбеддингов (Encoding format)"
       required: false
       show_on:
         - variable: __model_type
@@ -177,6 +208,7 @@ model_credential_schema:
           label:
             zh_Hans: Not set
             en_US: Not set
+            ru_RU: "Не задан"
         - value: float
           label:
             zh_Hans: float
@@ -184,6 +216,7 @@ model_credential_schema:
       help:
         zh_Hans: Set this to float for strict OpenAI-compatible gateways such as LiteLLM that require an explicit embedding encoding_format.
         en_US: Set this to float for strict OpenAI-compatible gateways such as LiteLLM that require an explicit embedding encoding_format.
+        ru_RU: "Выберите float для строгих OpenAI-совместимых шлюзов (например, LiteLLM), которым нужен явный encoding_format."
     - variable: vision_support
       show_on:
         - variable: __model_type
@@ -191,6 +224,7 @@ model_credential_schema:
       label:
         zh_Hans: 视觉支持
         en_US: Vision Support
+        ru_RU: "Поддержка изображений (Vision)"
       type: select
       required: false
       default: no_support
@@ -198,15 +232,18 @@ model_credential_schema:
         - value: support
           label:
             en_US: Support
+            ru_RU: "Поддерживается"
             zh_Hans: 支持
         - value: no_support
           label:
             en_US: Not Support
+            ru_RU: "Не поддерживается"
             zh_Hans: 不支持
     - variable: context_size
       label:
         zh_Hans: 模型上下文长度
         en_US: Model context size
+        ru_RU: "Размер контекста (Context size)"
       required: true
       show_on:
         - variable: __model_type
@@ -216,6 +253,7 @@ model_credential_schema:
       placeholder:
         zh_Hans: 在此输入您的模型上下文长度
         en_US: Enter your Model context size
+        ru_RU: "Введите размер контекста модели"
     - variable: vision_support
       show_on:
         - variable: __model_type
@@ -223,6 +261,7 @@ model_credential_schema:
       label:
         zh_Hans: 视觉支持
         en_US: Vision Support
+        ru_RU: "Поддержка изображений (Vision)"
       type: select
       required: false
       default: no_support
@@ -230,15 +269,18 @@ model_credential_schema:
         - value: support
           label:
             en_US: Support
+            ru_RU: "Поддерживается"
             zh_Hans: 支持
         - value: no_support
           label:
             en_US: Not Support
+            ru_RU: "Не поддерживается"
             zh_Hans: 不支持
     - variable: max_tokens_to_sample
       label:
         zh_Hans: 最大 token 上限
         en_US: Upper bound for max tokens
+        ru_RU: "Верхний предел токенов ответа (Max tokens)"
       show_on:
         - variable: __model_type
           value: llm
@@ -250,6 +292,7 @@ model_credential_schema:
           value: llm
       label:
         en_US: Thinking Mode Support
+        ru_RU: "Режим рассуждений (Thinking mode)"
         zh_Hans: 思考模式支持
       type: select
       required: false
@@ -258,17 +301,21 @@ model_credential_schema:
         - value: only_thinking_supported
           label:
             en_US: Only Thinking Mode
+            ru_RU: "Только с рассуждениями"
             zh_Hans: 仅支持思考模式
         - value: not_supported
           label:
             en_US: Only Non-Thinking Mode
+            ru_RU: "Только без рассуждений"
             zh_Hans: 仅支持非思考模式
         - value: supported
           label:
             en_US: Both Modes
+            ru_RU: "Оба режима"
             zh_Hans: 两种模式都支持
       help:
         en_US: Configure whether the model supports thinking mode, non-thinking mode, or both. This will control the availability of the thinking mode toggle.
+        ru_RU: "Поддерживает ли модель режим рассуждений, режим без них или оба. От этого зависит, будет ли доступен переключатель рассуждений."
         zh_Hans: 配置模型是否支持思考模式、非思考模式或两者都支持。这将控制思考模式开关的可用性。
     - variable: web_search_support
       show_on:
@@ -276,6 +323,7 @@ model_credential_schema:
           value: llm
       label:
         en_US: Web Search Support
+        ru_RU: "Веб-поиск (Web search)"
         zh_Hans: 联网搜索支持
       type: select
       required: false
@@ -284,18 +332,22 @@ model_credential_schema:
         - value: not_supported
           label:
             en_US: Not Supported
+            ru_RU: "Не поддерживается"
             zh_Hans: 不支持
         - value: tool_standard
           label:
             en_US: Standard Tools Format
+            ru_RU: "Стандартный формат Tools"
             zh_Hans: 标准 Tools 格式
         - value: tool_simple
           label:
             en_US: Simple Tools Format
+            ru_RU: "Упрощённый формат Tools"
             zh_Hans: 简单 Tools 格式
         - value: parameter
           label:
             en_US: Parameter Format
+            ru_RU: "Формат параметра"
             zh_Hans: 参数格式
       help:
         en_US: >
@@ -303,6 +355,7 @@ model_credential_schema:
           Standard Tools: {"type": "web_search", "web_search": {"enable": true}} (ZhipuAI, Baichuan). 
           Simple Tools: {"type": "web_search"} (Volcengine). 
           Parameter: {"web_search": true} as a top-level parameter.
+        ru_RU: "Поддержка веб-поиска и формат запроса. Стандартный формат Tools: {\"type\": \"web_search\", \"web_search\": {\"enable\": true}} (ZhipuAI, Baichuan). Упрощённый формат Tools: {\"type\": \"web_search\"} (Volcengine). Формат параметра: {\"web_search\": true} как параметр верхнего уровня."
         zh_Hans: >
           配置联网搜索支持和格式。
           标准 Tools 格式: {"type": "web_search", "web_search": {"enable": true}} (智谱AI、百川)。
@@ -314,6 +367,7 @@ model_credential_schema:
           value: llm
       label:
         en_US: Compatibility mode
+        ru_RU: "Режим совместимости (Compatibility mode)"
         zh_Hans: 兼容模式
       type: select
       required: false
@@ -322,13 +376,16 @@ model_credential_schema:
         - value: strict
           label:
             en_US: OpenAI compatible
+            ru_RU: "Строгий (OpenAI-совместимый)"
             zh_Hans: 严格（OpenAI 兼容）
         - value: extended
           label:
             en_US: Enable extra settings
+            ru_RU: "Расширенный (доп. параметры)"
             zh_Hans: 扩展（启用额外设置）
       help:
         en_US: Choose strict OpenAI compatibility or extended settings that add extra parameters (e.g., thinking, chat_template_kwargs, enable_thinking).
+        ru_RU: "Строгая совместимость с OpenAI или расширенный режим с дополнительными параметрами (например, thinking, chat_template_kwargs, enable_thinking)."
         zh_Hans: 选择严格的 OpenAI 兼容或扩展设置（会添加额外参数，例如 thinking、chat_template_kwargs、enable_thinking）。
     - variable: token_param_name
       show_on:
@@ -336,6 +393,7 @@ model_credential_schema:
           value: llm
       label:
         en_US: Token parameter name
+        ru_RU: "Параметр лимита токенов (Token parameter)"
         zh_Hans: token 参数名
       type: select
       required: false
@@ -344,17 +402,21 @@ model_credential_schema:
         - value: auto
           label:
             en_US: Auto (detect by model)
+            ru_RU: "Авто (по модели)"
             zh_Hans: 自动（按模型判断）
         - value: max_tokens
           label:
             en_US: Use max_tokens
+            ru_RU: "Использовать max_tokens"
             zh_Hans: 使用 max_tokens
         - value: max_completion_tokens
           label:
             en_US: Use max_completion_tokens
+            ru_RU: "Использовать max_completion_tokens"
             zh_Hans: 使用 max_completion_tokens
       help:
         en_US: Some OpenAI-compatible endpoints require max_completion_tokens (Responses API). Choose explicitly if auto-detection is wrong.
+        ru_RU: "Некоторые OpenAI-совместимые серверы требуют max_completion_tokens (Responses API). Выберите явно, если автоопределение ошибается."
         zh_Hans: 一些兼容端要求使用 max_completion_tokens（Responses API）。若自动判断不准确，可在此显式指定。
     - variable: user_identity_support
       show_on:
@@ -362,6 +424,7 @@ model_credential_schema:
           value: llm
       label:
         en_US: User Identity Support
+        ru_RU: "Передача пользователя (User identity)"
         zh_Hans: 用户标识支持
       type: select
       required: false
@@ -371,6 +434,7 @@ model_credential_schema:
           Whether the endpoint accepts the optional top-level user parameter.
           Some OpenAI-compatible gateways reject it as an unsupported parameter.
           Choose Not Support to omit it from the request body.
+        ru_RU: "Принимает ли сервер необязательный параметр user верхнего уровня. Некоторые OpenAI-совместимые шлюзы отклоняют его как неподдерживаемый. Выберите «Не поддерживается», чтобы не передавать его в запросе."
         zh_Hans: >
           端点是否接受可选的顶层 user 参数。
           部分 OpenAI 兼容网关会将其视为不支持的参数而拒绝请求。
@@ -379,10 +443,12 @@ model_credential_schema:
         - value: support
           label:
             en_US: Support
+            ru_RU: "Поддерживается"
             zh_Hans: 支持
         - value: no_support
           label:
             en_US: Not Support
+            ru_RU: "Не поддерживается"
             zh_Hans: 不支持
     - variable: function_calling_type
       show_on:
@@ -391,6 +457,7 @@ model_credential_schema:
       label:
         zh_Hans: 函数调用类型
         en_US: Function Call Type
+        ru_RU: "Вызов функций (Function calling)"
       type: select
       required: false
       default: no_call
@@ -398,14 +465,17 @@ model_credential_schema:
         - value: function_call
           label:
             en_US: Function Call
+            ru_RU: "Вызов функций (function_call)"
             zh_Hans: 函数调用
         - value: tool_call
           label:
             en_US: Tool Call
+            ru_RU: "Вызов инструментов (tool_call)"
             zh_Hans: 工具调用
         - value: no_call
           label:
             en_US: Not Support
+            ru_RU: "Не поддерживается"
             zh_Hans: 不支持
     - variable: stream_function_calling
       show_on:
@@ -414,6 +484,7 @@ model_credential_schema:
       label:
         zh_Hans: 流式函数调用
         en_US: Stream function calling
+        ru_RU: "Потоковый вызов функций (Stream function calling)"
       type: select
       required: false
       default: not_supported
@@ -421,10 +492,12 @@ model_credential_schema:
         - value: supported
           label:
             en_US: Support
+            ru_RU: "Поддерживается"
             zh_Hans: 支持
         - value: not_supported
           label:
             en_US: Not Support
+            ru_RU: "Не поддерживается"
             zh_Hans: 不支持
     - variable: vision_support
       show_on:
@@ -433,22 +506,26 @@ model_credential_schema:
       label:
         zh_Hans: 视觉支持
         en_US: Vision Support
+        ru_RU: "Поддержка изображений (Vision)"
         ja_JP: 画像入力対応
       type: select
       required: false
       default: no_support
       help:
         en_US: Whether the model can accept image input. Covers IMAGE content only; enable video_support / audio_support / document_support independently for other modalities.
+        ru_RU: "Принимает ли модель изображения на вход. Только изображения: видео, аудио и документы включаются отдельными настройками."
         zh_Hans: 模型是否支持图像输入。仅覆盖 IMAGE 类型内容；视频/音频/文档请分别启用对应的开关。
         ja_JP: モデルが画像入力を受け付けるかどうか。IMAGE タイプのみを対象。動画・音声・文書はそれぞれ独立した設定で有効化してください。
       options:
         - value: support
           label:
             en_US: Support
+            ru_RU: "Поддерживается"
             zh_Hans: 支持
         - value: no_support
           label:
             en_US: Not Support
+            ru_RU: "Не поддерживается"
             zh_Hans: 不支持
     - variable: video_support
       show_on:
@@ -457,22 +534,26 @@ model_credential_schema:
       label:
         zh_Hans: 视频支持
         en_US: Video Support
+        ru_RU: "Поддержка видео (Video)"
         ja_JP: 動画入力対応
       type: select
       required: false
       default: no_support
       help:
         en_US: Whether the model can accept video input. Covers VIDEO content only; independent from vision_support.
+        ru_RU: "Принимает ли модель видео на вход. Не зависит от поддержки изображений."
         zh_Hans: 模型是否支持视频输入。仅覆盖 VIDEO 类型内容；与视觉支持相互独立。
         ja_JP: モデルが動画入力を受け付けるかどうか。VIDEO タイプのみを対象。画像入力対応とは独立した設定です。
       options:
         - value: support
           label:
             en_US: Support
+            ru_RU: "Поддерживается"
             zh_Hans: 支持
         - value: no_support
           label:
             en_US: Not Support
+            ru_RU: "Не поддерживается"
             zh_Hans: 不支持
     - variable: audio_support
       show_on:
@@ -481,22 +562,26 @@ model_credential_schema:
       label:
         zh_Hans: 音频支持
         en_US: Audio Support
+        ru_RU: "Поддержка аудио (Audio)"
         ja_JP: 音声入力対応
       type: select
       required: false
       default: no_support
       help:
         en_US: Whether the model can accept audio input. Covers AUDIO content only; independent from vision_support.
+        ru_RU: "Принимает ли модель аудио на вход. Не зависит от поддержки изображений."
         zh_Hans: 模型是否支持音频输入。仅覆盖 AUDIO 类型内容；与视觉支持相互独立。
         ja_JP: モデルが音声入力を受け付けるかどうか。AUDIO タイプのみを対象。画像入力対応とは独立した設定です。
       options:
         - value: support
           label:
             en_US: Support
+            ru_RU: "Поддерживается"
             zh_Hans: 支持
         - value: no_support
           label:
             en_US: Not Support
+            ru_RU: "Не поддерживается"
             zh_Hans: 不支持
     - variable: document_support
       show_on:
@@ -505,22 +590,26 @@ model_credential_schema:
       label:
         zh_Hans: 文档支持
         en_US: Document Support
+        ru_RU: "Поддержка документов (Document)"
         ja_JP: 文書入力対応
       type: select
       required: false
       default: no_support
       help:
         en_US: Whether the model can accept document input such as PDF. Covers DOCUMENT content only; independent from vision_support.
+        ru_RU: "Принимает ли модель документы (например, PDF) на вход. Не зависит от поддержки изображений."
         zh_Hans: 模型是否支持文档输入（如 PDF）。仅覆盖 DOCUMENT 类型内容；与视觉支持相互独立。
         ja_JP: モデルが PDF などの文書入力を受け付けるかどうか。DOCUMENT タイプのみを対象。画像入力対応とは独立した設定です。
       options:
         - value: support
           label:
             en_US: Support
+            ru_RU: "Поддерживается"
             zh_Hans: 支持
         - value: no_support
           label:
             en_US: Not Support
+            ru_RU: "Не поддерживается"
             zh_Hans: 不支持
     - variable: structured_output_support
       show_on:
@@ -529,6 +618,7 @@ model_credential_schema:
       label:
         zh_Hans: 结构化输出
         en_US: Structured Output
+        ru_RU: "Структурированный вывод (Structured output)"
       type: select
       required: false
       default: not_supported
@@ -536,10 +626,12 @@ model_credential_schema:
         - value: supported
           label:
             en_US: Support
+            ru_RU: "Поддерживается"
             zh_Hans: 支持
         - value: not_supported
           label:
             en_US: Not Support
+            ru_RU: "Не поддерживается"
             zh_Hans: 不支持
     - variable: stream_mode_auth
       show_on:
@@ -548,6 +640,7 @@ model_credential_schema:
       label:
         zh_Hans: 流模式授权
         en_US: Stream mode auth
+        ru_RU: "Авторизация в потоковом режиме (Stream mode auth)"
       type: select
       required: false
       default: not_use
@@ -555,15 +648,18 @@ model_credential_schema:
         - value: use
           label:
             en_US: Use
+            ru_RU: "Использовать"
             zh_Hans: 使用
         - value: not_use
           label:
             en_US: Not Use
+            ru_RU: "Не использовать"
             zh_Hans: 不使用
     - variable: stream_mode_delimiter
       label:
         zh_Hans: 流模式返回结果的分隔符
         en_US: Delimiter for streaming results
+        ru_RU: "Разделитель потоковых ответов (Stream delimiter)"
       show_on:
         - variable: __model_type
           value: llm
@@ -575,6 +671,7 @@ model_credential_schema:
           value: tts
       label:
         en_US: Available Voices (comma-separated)
+        ru_RU: "Доступные голоса через запятую (Voices)"
         zh_Hans: 可用声音（用英文逗号分隔）
       type: text-input
       required: false
@@ -584,6 +681,7 @@ model_credential_schema:
         zh_Hans: "alloy,echo,fable,onyx,nova,shimmer"
       help:
         en_US: "List voice names separated by commas. First voice will be used as default."
+        ru_RU: "Названия голосов через запятую. Первый голос используется по умолчанию."
         zh_Hans: "用英文逗号分隔的声音列表。第一个声音将作为默认值。"
     - variable: tts_api_format
       show_on:
@@ -591,6 +689,7 @@ model_credential_schema:
           value: tts
       label:
         en_US: TTS API Format
+        ru_RU: "Формат TTS API (TTS API format)"
         zh_Hans: TTS API 格式
       type: select
       required: false
@@ -599,6 +698,7 @@ model_credential_schema:
         - value: openai
           label:
             en_US: OpenAI Compatible
+            ru_RU: "OpenAI-совместимый"
             zh_Hans: OpenAI 兼容
         - value: byteplus
           label:
@@ -606,6 +706,7 @@ model_credential_schema:
             zh_Hans: BytePlus TTS
       help:
         en_US: "Select the TTS API format. Use 'BytePlus TTS' for BytePlus/Volcengine TTS services."
+        ru_RU: "Формат TTS API. Для сервисов BytePlus/Volcengine выберите «BytePlus TTS»."
         zh_Hans: "选择 TTS API 格式。使用 'BytePlus TTS' 适配 BytePlus/火山引擎 TTS 服务。"
     - variable: tts_resource_id
       show_on:
@@ -613,14 +714,17 @@ model_credential_schema:
           value: tts
       label:
         en_US: Resource ID (BytePlus)
+        ru_RU: "ID ресурса (Resource ID, BytePlus)"
         zh_Hans: Resource ID (BytePlus)
       type: text-input
       required: false
       placeholder:
         en_US: "e.g. seed-tts-2.0 (optional, defaults to model name)"
+        ru_RU: "например, seed-tts-2.0 (необязательно, по умолчанию название модели)"
         zh_Hans: "例如 seed-tts-2.0（可选，默认使用模型名称）"
       help:
         en_US: "BytePlus TTS Resource ID. If empty, the model name will be used."
+        ru_RU: "Resource ID для BytePlus TTS. Если пусто, используется название модели."
         zh_Hans: "BytePlus TTS 的 Resource ID。留空则使用模型名称。"
     - variable: tts_sample_rate
       show_on:
@@ -628,6 +732,7 @@ model_credential_schema:
           value: tts
       label:
         en_US: Sample Rate (BytePlus)
+        ru_RU: "Частота дискретизации (Sample rate, BytePlus)"
         zh_Hans: 采样率 (BytePlus)
       type: select
       required: false
@@ -647,11 +752,13 @@ model_credential_schema:
             zh_Hans: "8000 Hz"
       help:
         en_US: "Audio sample rate for BytePlus TTS output."
+        ru_RU: "Частота дискретизации аудио на выходе BytePlus TTS."
         zh_Hans: "BytePlus TTS 输出的音频采样率。"
     - variable: document_prefix
       label:
         zh_Hans: 文档前缀
         en_US: Document prefix
+        ru_RU: "Префикс документа (Document prefix)"
       required: false
       show_on:
         - variable: __model_type
@@ -661,10 +768,12 @@ model_credential_schema:
       placeholder:
         zh_Hans: "输入您的文档前缀, 例如 document:"
         en_US: "Enter your Document prefix, e.g. document:"
+        ru_RU: "Префикс для документов, например document:"
     - variable: query_prefix
       label:
         zh_Hans: 查询前缀
         en_US: Query prefix
+        ru_RU: "Префикс запроса (Query prefix)"
       required: false
       show_on:
         - variable: __model_type
@@ -674,6 +783,7 @@ model_credential_schema:
       placeholder:
         zh_Hans: "请输入您的查询前缀, 例如 query:"
         en_US: "Enter your Query prefix, e.g. query:"
+        ru_RU: "Префикс для запросов, например query:"
 extra:
   python:
     provider_source: provider/openai_api_compatible.py
