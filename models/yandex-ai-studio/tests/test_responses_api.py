@@ -202,3 +202,39 @@ def test_handle_responses_result_raises_on_error(model):
             {"error": {"message": "bad request"}},
             [UserPromptMessage(content="вопрос")],
         )
+
+
+def test_responses_api_nests_reasoning_effort(model, monkeypatch):
+    """Chat Completions takes top-level reasoning_effort; Responses API wants reasoning.effort."""
+    import json
+
+    import models.llm.llm as llm_module
+
+    _stub_calc_response_usage(monkeypatch, model)
+    sent: dict = {}
+
+    class _FakeResponse:
+        status_code = 200
+        encoding = "utf-8"
+        text = ""
+
+        def json(self):
+            return {"output": [], "usage": {"input_tokens": 1, "output_tokens": 1}}
+
+    def _fake_post(url, headers=None, data=None, **kwargs):
+        sent.update(json.loads(data))
+        return _FakeResponse()
+
+    monkeypatch.setattr(llm_module.requests, "post", _fake_post)
+    model._invoke_responses_api(
+        "deepseek-v4.1-flash",
+        {},
+        [UserPromptMessage(content="вопрос")],
+        {"reasoning_effort": "low", "max_tokens": 100},
+        None,
+        False,
+        None,
+    )
+    assert sent["reasoning"] == {"effort": "low"}
+    assert "reasoning_effort" not in sent
+    assert sent["max_output_tokens"] == 100

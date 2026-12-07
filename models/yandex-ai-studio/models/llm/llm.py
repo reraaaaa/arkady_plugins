@@ -252,6 +252,11 @@ class YandexAIStudioLargeLanguageModel(OAICompatLargeLanguageModel):
         body.pop("response_format", None)
         if "max_tokens" in body:
             body["max_output_tokens"] = body.pop("max_tokens")
+        # Chat Completions takes a top-level reasoning_effort; Responses API
+        # wants it nested as reasoning.effort (aistudio.yandex.ru docs,
+        # chain-of-thought page, DeepSeek V4.1 Flash example).
+        if "reasoning_effort" in body:
+            body["reasoning"] = {"effort": body.pop("reasoning_effort")}
         tool_choice = body.pop("tool_choice", "auto")
 
         body["model"] = credentials.get("endpoint_model_name", model)

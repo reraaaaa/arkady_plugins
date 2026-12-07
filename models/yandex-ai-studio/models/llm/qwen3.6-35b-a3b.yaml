@@ -55,7 +55,7 @@ parameter_rules:
         отключает промпты, которые просят сначала уточнить вопрос, не
         вызывая тул.
 pricing:
-  input: '0'
-  output: '0'
-  unit: '0.000001'
+  input: '0.2'
+  output: '0.3'
+  unit: '0.001'
   currency: RUB

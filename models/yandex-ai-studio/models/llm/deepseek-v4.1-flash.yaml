@@ -1,15 +1,15 @@
 # Каталог/pricing — см. yandexgpt-5.1.yaml (тот же источник и оговорки).
-model: qwen3-235b-a22b-fp8
+model: deepseek-v4.1-flash
 label:
-  en_US: Qwen3 235B
-  ru_RU: Qwen3 235B
+  en_US: DeepSeek V4.1 Flash
+  ru_RU: DeepSeek V4.1 Flash
 model_type: llm
 features:
   - tool-call
   - stream-tool-call
 model_properties:
   mode: chat
-  context_size: 262144
+  context_size: 524288
 parameter_rules:
   - name: temperature
     use_template: temperature
@@ -18,7 +18,7 @@ parameter_rules:
     required: true
     default: 4096
     min: 1
-    max: 262144
+    max: 524288
   - name: response_format
     use_template: response_format
   - name: tool_choice
@@ -34,20 +34,39 @@ parameter_rules:
     help:
       en_US: >-
         "auto" lets the model decide whether to call a tool or answer in
-        plain text — this model sometimes narrates the intended call as
+        plain text — models sometimes narrate the intended call as
         text ("[search_npa] query...") instead of a real tool_call.
         "required" forces an actual tool call on every agent turn, which
         also defeats prompts that ask the model to request clarification
         before searching.
       ru_RU: >-
         "auto" — модель сама решает, вызывать тул или просто ответить
-        текстом; эта модель иногда вместо реального tool_call описывает
+        текстом; модели иногда вместо реального tool_call описывает
         намерение текстом ("[search_npa] запрос..."). "required"
         заставляет модель вызывать тул на каждом шаге агента — это же
         отключает промпты, которые просят сначала уточнить вопрос, не
         вызывая тул.
+  - name: reasoning_effort
+    label:
+      en_US: Reasoning effort
+      ru_RU: Уровень рассуждений (Reasoning effort)
+    type: string
+    required: false
+    options:
+      - "low"
+      - "medium"
+      - "high"
+    help:
+      en_US: >-
+        How deeply the model reasons before answering. Leave empty to let the
+        model choose (Yandex default). Sent as reasoning_effort (Chat
+        Completions) or reasoning.effort (Responses API).
+      ru_RU: >-
+        Насколько глубоко модель рассуждает перед ответом. Пусто — модель
+        выбирает сама (поведение Yandex по умолчанию). Передаётся как
+        reasoning_effort (Chat Completions) или reasoning.effort (Responses API).
 pricing:
-  input: '0'
-  output: '0'
-  unit: '0.000001'
+  input: '0.3'
+  output: '0.5'
+  unit: '0.001'
   currency: RUB
