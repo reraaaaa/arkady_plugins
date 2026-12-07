@@ -1,7 +1,7 @@
 provider: openai_api_compatible
 label:
-  en_US: LocalAI API
-  ru_RU: "LocalAI API"
+  en_US: SOLAR AI
+  ru_RU: "SOLAR AI"
 description:
   en_US: Model providers compatible with OpenAI's API standard, such as LM Studio.
   ru_RU: "Модели на ваших серверах через OpenAI-совместимый API: vLLM, llama.cpp, LM Studio и другие."
