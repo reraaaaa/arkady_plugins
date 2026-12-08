@@ -6,6 +6,7 @@ parameter, so the credential lets an operator suppress it. Default must keep
 today's behaviour: the parameter is still sent.
 """
 
+import json
 import unittest
 from unittest.mock import patch
 
@@ -74,7 +75,9 @@ class TestUserIdentitySupportPayload(unittest.TestCase):
         captured = {}
 
         def fake_post(url, **kwargs):
-            captured.update(kwargs.get("json") or {})
+            # The SDK posts the body pre-serialized as data=..., not json=...
+            body = kwargs.get("json") or json.loads(kwargs.get("data") or b"{}")
+            captured.update(body)
             raise RuntimeError("stop-after-body-built")
 
         with patch("requests.post", side_effect=fake_post):

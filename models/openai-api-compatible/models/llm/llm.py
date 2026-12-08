@@ -380,6 +380,40 @@ class OpenAILargeLanguageModel(OAICompatLargeLanguageModel):
             if new_content != p.content:
                 p.content = new_content
 
+    @staticmethod
+    def _system_text(message: PromptMessage) -> str:
+        if isinstance(message.content, str):
+            return message.content
+        if isinstance(message.content, list):
+            return "\n".join(
+                c.data for c in message.content if c.type == PromptMessageContentType.TEXT
+            )
+        return ""
+
+    @classmethod
+    def _hoist_system_messages(cls, prompt_messages: list[PromptMessage]) -> list[PromptMessage]:
+        """
+        Merge every system message into one at the start of the conversation.
+
+        Chat templates of many local models (Qwen3/Qwen3.6 in vLLM among them)
+        reject a system message anywhere but first ("System message must be at
+        the beginning."). Multi-step agents emit system parts mid-conversation,
+        which hosted APIs accept. Returns the list unchanged when it already has
+        at most one system message at index 0.
+        """
+        system_indexes = [
+            i for i, p in enumerate(prompt_messages) if p.role == PromptMessageRole.SYSTEM
+        ]
+        if not system_indexes or system_indexes == [0]:
+            return prompt_messages
+        merged = "\n\n".join(
+            text
+            for text in (cls._system_text(prompt_messages[i]) for i in system_indexes)
+            if text.strip()
+        )
+        rest = [p for p in prompt_messages if p.role != PromptMessageRole.SYSTEM]
+        return [SystemPromptMessage(content=merged), *rest] if merged else rest
+
     def _convert_prompt_message_to_dict(
         self, message: PromptMessage, credentials: Optional[dict] = None
     ) -> dict:
@@ -583,6 +617,9 @@ class OpenAILargeLanguageModel(OAICompatLargeLanguageModel):
         # the credential to suppress it. Default keeps today's behaviour: user is still sent.
         if credentials.get("user_identity_support", "support") == "no_support":
             user = None
+
+        # Strict chat templates (Qwen3.6 in vLLM) allow one system message, first only.
+        prompt_messages = self._hoist_system_messages(prompt_messages)
 
         result = super()._invoke(
             model, credentials, prompt_messages, model_parameters, tools, stop, stream, user
