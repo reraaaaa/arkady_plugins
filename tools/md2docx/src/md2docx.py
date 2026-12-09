@@ -24,7 +24,8 @@ from arkady_plugin.entities.tool import ToolInvokeMessage
 import requests
 import pypandoc
 from docx import Document
-from docx.shared import Cm
+from docx.enum.style import WD_STYLE_TYPE
+from docx.shared import Cm, Pt
 from docx.oxml.ns import qn
 from lxml import etree
 
@@ -768,6 +769,77 @@ def _apply_to_styles(doc: Document, names: tuple[str, ...], *, font=None, size=N
     return matched
 
 
+_TABLE_BORDER_EDGES = ("top", "left", "bottom", "right", "insideH", "insideV")
+# Elements allowed before tblBorders in CT_TblPr, nearest first.
+_TABLE_BORDER_PREDECESSORS = (
+    "w:tblInd", "w:tblCellSpacing", "w:jc", "w:tblW", "w:tblStyleColBandSize",
+    "w:tblStyleRowBandSize", "w:bidiVisual", "w:tblOverlap", "w:tblpPr", "w:tblStyle",
+)
+
+
+def apply_table_borders(doc: Document) -> int:
+    """Give every table a full single-line grid as direct formatting.
+
+    Pandoc tags each table with ``tblStyle="Table"``, which reference_gost.docx
+    does not define. Word then falls back to the default table style (it has
+    borders since v0.0.6), but LibreOffice, R7-Office and MyOffice ignore the
+    unresolved style and draw the table with no lines at all. Borders written
+    straight into tblPr render the same in every editor. Tables that already
+    carry their own tblBorders are left alone. Returns the number of tables
+    changed.
+    """
+    changed = 0
+    for table in doc.tables:
+        tbl_pr = table._tbl.tblPr
+        if tbl_pr.find(qn("w:tblBorders")) is not None:
+            continue
+        borders = etree.SubElement(tbl_pr, qn("w:tblBorders"))
+        for edge in _TABLE_BORDER_EDGES:
+            el = etree.SubElement(borders, qn(f"w:{edge}"))
+            el.set(qn("w:val"), "single")
+            el.set(qn("w:sz"), "4")
+            el.set(qn("w:space"), "0")
+            el.set(qn("w:color"), "000000")
+        # CT_TblPr is an ordered sequence: tblBorders goes after tblInd and
+        # before shd/tblLayout/tblCellMar/tblLook. Put it right after the
+        # last predecessor present so strict readers accept the file.
+        anchor = None
+        for tag in _TABLE_BORDER_PREDECESSORS:
+            anchor = tbl_pr.find(qn(tag))
+            if anchor is not None:
+                break
+        if anchor is not None:
+            anchor.addnext(borders)
+        else:
+            tbl_pr.insert(0, borders)
+        changed += 1
+    return changed
+
+
+def ensure_compact_style(doc: Document) -> bool:
+    """Define the "Compact" paragraph style if the template lacks it.
+
+    Pandoc puts every table-cell paragraph (and tight list items) in style
+    "Compact", but reference_gost.docx has no such style. LibreOffice and
+    R7-Office then lay the cells out with the auto-numbering of the heading
+    list ("2.", "3." ... in each cell, the table pushed apart), and Word
+    falls back to Normal with its 1.25 cm first-line indent and 1.5 spacing
+    inside cells. A Compact based on Normal, without indent and with single
+    spacing, renders the table as a plain grid everywhere. Returns True when
+    the style was added.
+    """
+    if any(s.style_id == "Compact" for s in doc.styles):
+        return False
+    style = doc.styles.add_style("Compact", WD_STYLE_TYPE.PARAGRAPH)
+    style.base_style = doc.styles["Normal"]
+    fmt = style.paragraph_format
+    fmt.first_line_indent = Pt(0)
+    fmt.space_before = Pt(0)
+    fmt.space_after = Pt(0)
+    fmt.line_spacing = 1.0
+    return True
+
+
 def apply_style_overrides(doc: Document, style_profile: str, params: dict) -> list[str]:
     """Apply font/size/spacing overrides to Normal and Heading styles.
 
@@ -994,6 +1066,9 @@ class Md2DocxTool(Tool):
             doc = Document(docx_io)
             style_warnings = apply_style_overrides(doc, style_profile, parameters)
             warnings.extend(style_warnings)
+            if style_profile == "gost":
+                ensure_compact_style(doc)
+                apply_table_borders(doc)
 
             # Save to BytesIO (and strip any dangling media rels that python-docx
             # may have re-introduced on round-trip)
