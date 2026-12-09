@@ -1,0 +1,45 @@
+# Intelion Cloud: gpt-oss-20b. Протокол OpenAI (…/v1/chat/completions).
+# Контекст и цена (₽ за 1M, без НДС) — GET /v1/models на 2026-12-09;
+# возможности — живой тест того же дня: tool_calls и стрим tool_calls — да.
+# Потолок max_tokens 128000 — из ошибки сервера. Картинку не видит.
+model: gpt-oss-20b
+label:
+  en_US: GPT-OSS 20B
+  ru_RU: GPT-OSS 20B
+model_type: llm
+features:
+- tool-call
+- stream-tool-call
+model_properties:
+  mode: chat
+  context_size: 131072
+parameter_rules:
+- name: reasoning_effort
+  label:
+    en_US: Reasoning Effort
+    ru_RU: Глубина рассуждений
+  type: string
+  default: medium
+  required: false
+  options:
+  - low
+  - medium
+  - high
+  help:
+    en_US: 'How much the model reasons before answering: low is faster, high is more thorough.'
+    ru_RU: 'Сколько модель рассуждает перед ответом: low — быстрее, high — тщательнее.'
+- name: temperature
+  use_template: temperature
+- name: top_p
+  use_template: top_p
+- name: max_tokens
+  use_template: max_tokens
+  required: true
+  default: 8192
+  min: 1
+  max: 128000
+pricing:
+  input: '7.88'
+  output: '34.13'
+  unit: '0.000001'
+  currency: RUB

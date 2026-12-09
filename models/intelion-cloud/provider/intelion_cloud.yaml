@@ -3,8 +3,8 @@ configurate_methods:
   - predefined-model
   - customizable-model
 description:
-  en_US: Claude models via Intelion Cloud — Anthropic-compatible gateway used by CyberAI_Vector.
-  ru_RU: Модели Claude через Intelion Cloud — Anthropic-совместимый шлюз, используемый в CyberAI_Vector.
+  en_US: Claude, Qwen, GPT-OSS and other models via the Intelion Cloud AI API.
+  ru_RU: Claude, Qwen, GPT-OSS и другие модели через AI API Intelion Cloud.
 extra:
   python:
     model_sources:
@@ -15,7 +15,7 @@ help:
     en_US: Get your API Key from Intelion Cloud
     ru_RU: Получите API Key в Intelion Cloud
   url:
-    en_US: https://aiapi.intelion.cloud
+    en_US: https://intelion.cloud/ai-api/
 icon_large:
   en_US: icon_l_en.png
 icon_small:
@@ -49,9 +49,12 @@ model_credential_schema:
         en_US: API URL
         ru_RU: API URL
       placeholder:
-        en_US: Enter your API URL
-        ru_RU: Введите API URL
-      default: https://aiapi.intelion.cloud/anthropic
+        en_US: https://int.aiapi.intelion.cloud/anthropic
+        ru_RU: https://int.aiapi.intelion.cloud/anthropic
+      help:
+        en_US: International keys use int.aiapi.intelion.cloud, Russian keys use rus.aiapi.intelion.cloud — a key works only in its own region. Keep the /anthropic suffix; non-Claude models are reached at /v1 of the same host automatically.
+        ru_RU: Международный ключ — int.aiapi.intelion.cloud, российский — rus.aiapi.intelion.cloud; ключ работает только в своём регионе. Окончание /anthropic оставь — не-Claude модели плагин сам вызывает через /v1 того же адреса.
+      default: https://int.aiapi.intelion.cloud/anthropic
       required: false
       type: text-input
       variable: anthropic_api_url
@@ -76,9 +79,12 @@ provider_credential_schema:
         en_US: API URL
         ru_RU: API URL
       placeholder:
-        en_US: Enter your API URL
-        ru_RU: Введите API URL
-      default: https://aiapi.intelion.cloud/anthropic
+        en_US: https://int.aiapi.intelion.cloud/anthropic
+        ru_RU: https://int.aiapi.intelion.cloud/anthropic
+      help:
+        en_US: International keys use int.aiapi.intelion.cloud, Russian keys use rus.aiapi.intelion.cloud — a key works only in its own region. Keep the /anthropic suffix; non-Claude models are reached at /v1 of the same host automatically.
+        ru_RU: Международный ключ — int.aiapi.intelion.cloud, российский — rus.aiapi.intelion.cloud; ключ работает только в своём регионе. Окончание /anthropic оставь — не-Claude модели плагин сам вызывает через /v1 того же адреса.
+      default: https://int.aiapi.intelion.cloud/anthropic
       required: false
       type: text-input
       variable: anthropic_api_url

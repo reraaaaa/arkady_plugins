@@ -1,10 +1,15 @@
 ## Overview
 
-Плагин под наш шлюз **Intelion Cloud** — Anthropic-совместимое API (та же Messages API, кастомный base_url). Код-логика (`models/llm/llm.py`) поддерживает произвольный `base_url` и сама подставляет `User-Agent`, если провайдер не `api.anthropic.com`.
+Коннектор к **AI API Intelion Cloud**: все текстовые модели их каталога под одним ключом.
+
+- **Claude** (Opus 4.6, Sonnet 4.6, Haiku 4.5, Opus 4.5, Sonnet 4.5) — по протоколу Anthropic (`…/anthropic/v1/messages`): рассуждения, кэширование промпта, документы.
+- **Открытые модели** (Qwen3.8 27B, Qwen3.6 35B-A3B, Qwen3 235B, Qwen3 32B, Qwen3 Coder 30B, GPT-OSS 120B/20B, MiniMax M2.5, Devstral 2, Nemotron Super) — по OpenAI-протоколу (`…/v1/chat/completions`), код в `models/llm/openai_backend.py`.
+
+Каталог сверен с `GET https://int.aiapi.intelion.cloud/v1/models` (2026-12-09): контекст и цены (₽ за 1M токенов, без НДС) — оттуда, возможности моделей (инструменты, картинки, рассуждения, потолок ответа) — по живому тесту, подробности в шапке yaml каждой модели. FLUX.1-schnell не включён: это генерация картинок, а не LLM.
 
 ## Configure
 
-Введи API-ключ Intelion Cloud (формат `ic-...`) — API URL уже предзаполнен (`https://aiapi.intelion.cloud/anthropic`), менять не нужно, если используется тот же шлюз.
+Введи API-ключ Intelion Cloud (формат `ic-...`). API URL предзаполнен: `https://int.aiapi.intelion.cloud/anthropic`. Для российского ключа — `https://rus.aiapi.intelion.cloud/anthropic`: ключ работает только в своём регионе. Окончание `/anthropic` оставь — открытые модели плагин сам вызывает через `/v1` того же адреса.
 
 ![](./_assets/anthropic-01.png)
 

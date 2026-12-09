@@ -60,6 +60,10 @@ from arkady_plugin.interfaces.model.large_language_model import LargeLanguageMod
 from httpx import Timeout
 from PIL import Image
 
+# Импорт модулем, а не классом: SDK регистрирует каждый подкласс AIModel из
+# пространства имён этого файла (см. openai_backend.py).
+import models.llm.openai_backend as openai_backend
+
 ANTHROPIC_BLOCK_MODE_PROMPT = 'You should always follow the instructions and output a valid {{block}} object.\nThe structure of the {{block}} object you can found in the instructions, use {"answer": "$your_answer"} as the default structure\nif you are not sure about the structure.\n\n<instructions>\n{{instructions}}\n</instructions>\n'
 
 
@@ -226,6 +230,15 @@ class AnthropicLargeLanguageModel(LargeLanguageModel):
         self._message_flow_cache_threshold: int = 0
         self._prompt_cache_ttl: Optional[str] = None
 
+    def _open_backend(self) -> "openai_backend.IntelionOpenAIBackend":
+        """OpenAI-ветка для не-Claude моделей; схемы общие, чтобы цены и
+        возможности брались из тех же yaml."""
+        backend = getattr(self, "_open_backend_instance", None)
+        if backend is None:
+            backend = openai_backend.IntelionOpenAIBackend(model_schemas=self.model_schemas)
+            self._open_backend_instance = backend
+        return backend
+
     def _uses_adaptive_thinking(self, model: str) -> bool:
         model_id = (model or "").lower()
         return any(model_id.startswith(prefix) for prefix in self.ADAPTIVE_THINKING_MODELS)
@@ -306,6 +319,8 @@ class AnthropicLargeLanguageModel(LargeLanguageModel):
         This allows users to use any Anthropic-compatible model name
         (e.g. from third-party proxies) without being limited to predefined models.
         """
+        if not openai_backend.is_claude(model):
+            return openai_backend.custom_open_model_schema(model)
         uses_adaptive_thinking = self._uses_adaptive_thinking(model)
         always_on_adaptive_thinking = self._has_always_on_adaptive_thinking(model)
 
@@ -416,6 +431,10 @@ class AnthropicLargeLanguageModel(LargeLanguageModel):
         stream: bool = True,
         user: Optional[str] = None,
     ) -> Union[LLMResult, Generator]:
+        if not openai_backend.is_claude(model):
+            return self._open_backend().invoke_open_model(
+                model, credentials, prompt_messages, model_parameters, tools, stop, stream, user
+            )
         return self._chat_generate(
             model=model,
             credentials=credentials,
@@ -864,6 +883,10 @@ class AnthropicLargeLanguageModel(LargeLanguageModel):
         :param tools: tools for tool calling
         :return:
         """
+        if not openai_backend.is_claude(model):
+            return self._open_backend().count_tokens(
+                model, credentials, list(prompt_messages), list(tools) if tools else None
+            )
         credentials_kwargs = self._to_credential_kwargs(credentials)
         client = Anthropic(**credentials_kwargs)
         
@@ -915,6 +938,14 @@ class AnthropicLargeLanguageModel(LargeLanguageModel):
         :param credentials: model credentials
         :return:
         """
+        if not openai_backend.is_claude(model):
+            try:
+                self._open_backend().validate_open_model(model, credentials)
+            except CredentialsValidateFailedError:
+                raise
+            except Exception as ex:
+                raise CredentialsValidateFailedError(str(ex))
+            return
         try:
             self._chat_generate(
                 model=model,

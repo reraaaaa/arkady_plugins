@@ -1,0 +1,46 @@
+# Intelion Cloud: gpt-oss-120b. Протокол OpenAI (…/v1/chat/completions).
+# Контекст и цена (₽ за 1M, без НДС) — GET /v1/models на 2026-12-09;
+# возможности — живой тест того же дня: tool_calls и стрим tool_calls — да.
+# reasoning_effort работает (low: 20 токенов, high: 90 на одном вопросе). Картинки — 400
+# rejected upstream.
+model: gpt-oss-120b
+label:
+  en_US: GPT-OSS 120B
+  ru_RU: GPT-OSS 120B
+model_type: llm
+features:
+- tool-call
+- stream-tool-call
+model_properties:
+  mode: chat
+  context_size: 131072
+parameter_rules:
+- name: reasoning_effort
+  label:
+    en_US: Reasoning Effort
+    ru_RU: Глубина рассуждений
+  type: string
+  default: medium
+  required: false
+  options:
+  - low
+  - medium
+  - high
+  help:
+    en_US: 'How much the model reasons before answering: low is faster, high is more thorough.'
+    ru_RU: 'Сколько модель рассуждает перед ответом: low — быстрее, high — тщательнее.'
+- name: temperature
+  use_template: temperature
+- name: top_p
+  use_template: top_p
+- name: max_tokens
+  use_template: max_tokens
+  required: true
+  default: 8192
+  min: 1
+  max: 131072
+pricing:
+  input: '13.93'
+  output: '55.68'
+  unit: '0.000001'
+  currency: RUB

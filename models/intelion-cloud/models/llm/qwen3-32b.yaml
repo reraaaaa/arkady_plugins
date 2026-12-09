@@ -1,0 +1,32 @@
+# Intelion Cloud: qwen3-32b. Протокол OpenAI (…/v1/chat/completions).
+# Контекст и цена (₽ за 1M, без НДС) — GET /v1/models на 2026-12-09;
+# возможности — живой тест того же дня: tool_calls и стрим tool_calls — да.
+# Каталог Intelion пишет 131K, но сервер реально держит 32768 токенов (ошибка «maximum
+# context length is 32768» на промпте 40K) — ставим 32768.
+model: qwen3-32b
+label:
+  en_US: Qwen3 32B
+  ru_RU: Qwen3 32B
+model_type: llm
+features:
+- tool-call
+- stream-tool-call
+model_properties:
+  mode: chat
+  context_size: 32768
+parameter_rules:
+- name: temperature
+  use_template: temperature
+- name: top_p
+  use_template: top_p
+- name: max_tokens
+  use_template: max_tokens
+  required: true
+  default: 8192
+  min: 1
+  max: 32768
+pricing:
+  input: '17.51'
+  output: '67.38'
+  unit: '0.000001'
+  currency: RUB

@@ -1,0 +1,32 @@
+# Intelion Cloud: minimax-m2-5. Протокол OpenAI (…/v1/chat/completions).
+# Контекст и цена (₽ за 1M, без НДС) — GET /v1/models на 2026-12-09;
+# возможности — живой тест того же дня: tool_calls и стрим tool_calls — да.
+# Рассуждает всегда (поле reasoning в ответе), переключателя нет. Картинки — 400 rejected
+# upstream.
+model: minimax-m2-5
+label:
+  en_US: MiniMax M2.5
+  ru_RU: MiniMax M2.5
+model_type: llm
+features:
+- tool-call
+- stream-tool-call
+model_properties:
+  mode: chat
+  context_size: 200000
+parameter_rules:
+- name: temperature
+  use_template: temperature
+- name: top_p
+  use_template: top_p
+- name: max_tokens
+  use_template: max_tokens
+  required: true
+  default: 8192
+  min: 1
+  max: 131072
+pricing:
+  input: '27.85'
+  output: '111.35'
+  unit: '0.000001'
+  currency: RUB
