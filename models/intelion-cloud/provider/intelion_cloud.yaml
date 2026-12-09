@@ -17,9 +17,9 @@ help:
   url:
     en_US: https://intelion.cloud/ai-api/
 icon_large:
-  en_US: icon_l_en.png
+  en_US: icon.png
 icon_small:
-  en_US: icon_s_en.svg
+  en_US: icon.png
 label:
   en_US: Intelion Cloud
   ru_RU: Intelion Cloud

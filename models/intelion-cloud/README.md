@@ -11,7 +11,6 @@
 
 Введи API-ключ Intelion Cloud (формат `ic-...`). API URL предзаполнен: `https://int.aiapi.intelion.cloud/anthropic`. Для российского ключа — `https://rus.aiapi.intelion.cloud/anthropic`: ключ работает только в своём регионе. Окончание `/anthropic` оставь — открытые модели плагин сам вызывает через `/v1` того же адреса.
 
-![](./_assets/anthropic-01.png)
 
 ## Prompt-Caching Options
 
